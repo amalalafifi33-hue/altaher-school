@@ -1,0 +1,6 @@
+{
+  "name": "مدرسة الطاهر التعليمية - Al-Taher LMS",
+  "description": "منصة تعليمية إلكترونية متكاملة لمدرسة الطاهر التعليمية تدعم الإدارة، المعلمين، الطلاب، والزوار مع نظام علامات ومحتوى تفاعلي وجريدة مدرسية ومساعد ذكي.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
