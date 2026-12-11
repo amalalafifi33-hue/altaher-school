@@ -1,3 +1,4 @@
+import {schoolPwa} from './build/school-pwa';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
@@ -5,7 +6,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [react(), tailwindcss(), schoolPwa()],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
