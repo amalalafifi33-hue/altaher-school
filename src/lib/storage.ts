@@ -120,17 +120,7 @@ const defaultGrades: Grade[] = [
   { id: 'grade-9', name_ar: 'الصف التاسع الأساسي', level_order: 9, cycle: 'middle' },
 ];
 
-const defaultSections: Section[] = [
-  // 4th Grade
-  { id: 'sec-4a', grade_id: 'grade-4', name_ar: 'شعبة (أ) - بنين', gender: 'boys', shift_days: ['السبت', 'الاثنين', 'الأربعاء'], max_students: 35 },
-  { id: 'sec-4b', grade_id: 'grade-4', name_ar: 'شعبة (ب) - بنات', gender: 'girls', shift_days: ['الأحد', 'الثلاثاء', 'الخميس'], max_students: 35 },
-  // 7th Grade
-  { id: 'sec-7a', grade_id: 'grade-7', name_ar: 'شعبة (أ) - بنين', gender: 'boys', shift_days: ['السبت', 'الاثنين', 'الأربعاء'], max_students: 35 },
-  { id: 'sec-7b', grade_id: 'grade-7', name_ar: 'شعبة (ب) - بنات', gender: 'girls', shift_days: ['الأحد', 'الثلاثاء', 'الخميس'], max_students: 35 },
-  // 1st Grade
-  { id: 'sec-1a', grade_id: 'grade-1', name_ar: 'شعبة (أ) - بنين', gender: 'boys', shift_days: ['السبت', 'الاثنين', 'الأربعاء'], max_students: 30 },
-  { id: 'sec-1b', grade_id: 'grade-1', name_ar: 'شعبة (ب) - بنات', gender: 'girls', shift_days: ['الأحد', 'الثلاثاء', 'الخميس'], max_students: 30 },
-];
+const defaultSections: Section[] = [];
 
 const defaultSubjects: Subject[] = [
   { id: 'sub-arabic', name_ar: 'اللغة العربية', code: 'ARB', applicable_grades: defaultGrades.map(g => g.id), color: '#059669', icon: 'BookOpen', is_active: true },
@@ -153,536 +143,42 @@ const defaultProfiles: Profile[] = [
     created_at: '2026-09-01T08:00:00Z',
     updated_at: '2026-09-01T08:00:00Z',
   },
-  {
-    id: 'prof-vice',
-    national_id: '100000002',
-    full_name: 'أ. إبراهيم رضوان',
-    role: 'vice_principal',
-    phone: '0599000002',
-    email: 'vice@altaher.edu',
-    gender: 'male',
-    is_active: true,
-    must_change_password: false,
-    created_at: '2026-09-01T08:00:00Z',
-    updated_at: '2026-09-01T08:00:00Z',
-  },
-  {
-    id: 'prof-t-math',
-    national_id: '200000001',
-    full_name: 'أ. أحمد الحسين',
-    role: 'teacher',
-    phone: '0599111001',
-    email: 'ahmed.m@altaher.edu',
-    gender: 'male',
-    is_active: true,
-    must_change_password: false,
-    created_at: '2026-09-01T08:00:00Z',
-    updated_at: '2026-09-01T08:00:00Z',
-  },
-  {
-    id: 'prof-t-arabic',
-    national_id: '200000002',
-    full_name: 'أ. مريم السالم',
-    role: 'teacher',
-    phone: '0599111002',
-    email: 'maryam.s@altaher.edu',
-    gender: 'female',
-    is_active: true,
-    must_change_password: false,
-    created_at: '2026-09-01T08:00:00Z',
-    updated_at: '2026-09-01T08:00:00Z',
-  },
-  {
-    id: 'prof-t-science',
-    national_id: '200000003',
-    full_name: 'أ. خالد النجار',
-    role: 'teacher',
-    phone: '0599111003',
-    email: 'khaled.n@altaher.edu',
-    gender: 'male',
-    is_active: true,
-    must_change_password: false,
-    created_at: '2026-09-01T08:00:00Z',
-    updated_at: '2026-09-01T08:00:00Z',
-  },
-  {
-    id: 'prof-s-omar',
-    national_id: '300000001',
-    full_name: 'عمر طاهر العفيفي',
-    role: 'student',
-    phone: '0599222001',
-    gender: 'male',
-    is_active: true,
-    must_change_password: false,
-    created_at: '2026-09-01T08:00:00Z',
-    updated_at: '2026-09-01T08:00:00Z',
-  },
-  {
-    id: 'prof-s-sara',
-    national_id: '300000002',
-    full_name: 'سارة أحمد الحسين',
-    role: 'student',
-    phone: '0599222002',
-    gender: 'female',
-    is_active: true,
-    must_change_password: false,
-    created_at: '2026-09-01T08:00:00Z',
-    updated_at: '2026-09-01T08:00:00Z',
-  },
-  {
-    id: 'prof-s-youssef',
-    national_id: '300000003',
-    full_name: 'يوسف محمود القدوة',
-    role: 'student',
-    phone: '0599222003',
-    gender: 'male',
-    is_active: true,
-    must_change_password: true, // Requires mandatory password reset on first login!
-    created_at: '2026-09-01T08:00:00Z',
-    updated_at: '2026-09-01T08:00:00Z',
-  },
 ];
 
 // In a real database passwords are hash-checked; here we store securely keyed by national_id
 const defaultPasswords: Record<string, string> = {
   '100000001': 'admin123',
-  '100000002': 'admin123',
-  '200000001': 'teacher123',
-  '200000002': 'teacher123',
-  '200000003': 'teacher123',
-  '300000001': 'student123',
-  '300000002': 'student123',
-  '300000003': '123456', // Initial default student password
 };
 
-const defaultTeachers: Teacher[] = [
-  {
-    id: 't-1',
-    profile_id: 'prof-t-math',
-    national_id: '200000001',
-    full_name: 'أ. أحمد الحسين',
-    phone: '0599111001',
-    email: 'ahmed.m@altaher.edu',
-    specialization: 'الرياضيات والمنطق العلمي',
-    hire_date: '2024-08-15',
-    is_active: true,
-    assigned_grades: ['grade-4', 'grade-7'],
-    assigned_sections: ['sec-4a', 'sec-7b'],
-    assigned_subjects: ['sub-math'],
-  },
-  {
-    id: 't-2',
-    profile_id: 'prof-t-arabic',
-    national_id: '200000002',
-    full_name: 'أ. مريم السالم',
-    phone: '0599111002',
-    email: 'maryam.s@altaher.edu',
-    specialization: 'اللغة العربية والآداب',
-    hire_date: '2023-08-20',
-    is_active: true,
-    assigned_grades: ['grade-4', 'grade-7'],
-    assigned_sections: ['sec-4a', 'sec-4b', 'sec-7b'],
-    assigned_subjects: ['sub-arabic'],
-  },
-  {
-    id: 't-3',
-    profile_id: 'prof-t-science',
-    national_id: '200000003',
-    full_name: 'أ. خالد النجار',
-    phone: '0599111003',
-    email: 'khaled.n@altaher.edu',
-    specialization: 'العلوم العامة والأحياء',
-    hire_date: '2025-02-01',
-    is_active: true,
-    assigned_grades: ['grade-4', 'grade-7'],
-    assigned_sections: ['sec-4a', 'sec-7a'],
-    assigned_subjects: ['sub-science'],
-  },
-];
+const defaultTeachers: Teacher[] = [];
 
-const defaultStudents: Student[] = [
-  {
-    id: 's-1',
-    profile_id: 'prof-s-omar',
-    national_id: '300000001',
-    full_name: 'عمر طاهر العفيفي',
-    parent_phone: '0599222001',
-    grade_id: 'grade-4',
-    section_id: 'sec-4a',
-    gender: 'male',
-    is_active: true,
-    must_change_password: false,
-    enrollment_date: '2026-09-01',
-  },
-  {
-    id: 's-2',
-    profile_id: 'prof-s-sara',
-    national_id: '300000002',
-    full_name: 'سارة أحمد الحسين',
-    parent_phone: '0599222002',
-    grade_id: 'grade-7',
-    section_id: 'sec-7b',
-    gender: 'female',
-    is_active: true,
-    must_change_password: false,
-    enrollment_date: '2026-09-01',
-  },
-  {
-    id: 's-3',
-    profile_id: 'prof-s-youssef',
-    national_id: '300000003',
-    full_name: 'يوسف محمود القدوة',
-    parent_phone: '0599222003',
-    grade_id: 'grade-1',
-    section_id: 'sec-1a',
-    gender: 'male',
-    is_active: true,
-    must_change_password: true,
-    enrollment_date: '2026-09-01',
-  },
-];
+const defaultStudents: Student[] = [];
 
-const defaultSchedules: ScheduleItem[] = [
-  // 4th Grade Boys Section A (Sat, Mon, Wed)
-  { id: 'sch-1', day_of_week: 'saturday', period_number: 1, start_time: '08:00', end_time: '08:45', grade_id: 'grade-4', section_id: 'sec-4a', subject_id: 'sub-arabic', teacher_id: 't-2', classroom: 'قاعة 401' },
-  { id: 'sch-2', day_of_week: 'saturday', period_number: 2, start_time: '08:50', end_time: '09:35', grade_id: 'grade-4', section_id: 'sec-4a', subject_id: 'sub-math', teacher_id: 't-1', classroom: 'قاعة 401' },
-  { id: 'sch-3', day_of_week: 'saturday', period_number: 3, start_time: '09:50', end_time: '10:35', grade_id: 'grade-4', section_id: 'sec-4a', subject_id: 'sub-science', teacher_id: 't-3', classroom: 'مختبر العلوم' },
-  { id: 'sch-4', day_of_week: 'monday', period_number: 1, start_time: '08:00', end_time: '08:45', grade_id: 'grade-4', section_id: 'sec-4a', subject_id: 'sub-math', teacher_id: 't-1', classroom: 'قاعة 401' },
-  { id: 'sch-5', day_of_week: 'monday', period_number: 2, start_time: '08:50', end_time: '09:35', grade_id: 'grade-4', section_id: 'sec-4a', subject_id: 'sub-arabic', teacher_id: 't-2', classroom: 'قاعة 401' },
-  { id: 'sch-6', day_of_week: 'wednesday', period_number: 1, start_time: '08:00', end_time: '08:45', grade_id: 'grade-4', section_id: 'sec-4a', subject_id: 'sub-science', teacher_id: 't-3', classroom: 'مختبر العلوم' },
-  // 7th Grade Girls Section B (Sun, Tue, Thu)
-  { id: 'sch-7', day_of_week: 'sunday', period_number: 1, start_time: '08:00', end_time: '08:45', grade_id: 'grade-7', section_id: 'sec-7b', subject_id: 'sub-math', teacher_id: 't-1', classroom: 'قاعة 702' },
-  { id: 'sch-8', day_of_week: 'sunday', period_number: 2, start_time: '08:50', end_time: '09:35', grade_id: 'grade-7', section_id: 'sec-7b', subject_id: 'sub-arabic', teacher_id: 't-2', classroom: 'قاعة 702' },
-];
+const defaultSchedules: ScheduleItem[] = [];
 
-const defaultAssessments: Assessment[] = [
-  {
-    id: 'asm-1',
-    title: 'اختبار الشهر الأول - الكسور والعمليات الحسابية',
-    subject_id: 'sub-math',
-    grade_id: 'grade-4',
-    section_id: 'sec-4a',
-    teacher_id: 't-1',
-    type: 'written',
-    max_score: 20,
-    date: '2026-10-15',
-    notes: 'اختبار نصف الفصل الدراسي',
-    status: 'approved',
-    created_at: '2026-10-16T10:00:00Z',
-  },
-  {
-    id: 'asm-2',
-    title: 'واجب القراءة والتعبير - درس حب الوطن',
-    subject_id: 'sub-arabic',
-    grade_id: 'grade-4',
-    section_id: 'sec-4a',
-    teacher_id: 't-2',
-    type: 'homework',
-    max_score: 10,
-    date: '2026-10-22',
-    notes: 'تقييم الواجب الأسبوعي',
-    status: 'approved',
-    created_at: '2026-10-23T11:00:00Z',
-  },
-  {
-    id: 'asm-3',
-    title: 'النشاط الصفي - تجربة تصنيف المواد الموصلة والعازلة',
-    subject_id: 'sub-science',
-    grade_id: 'grade-4',
-    section_id: 'sec-4a',
-    teacher_id: 't-3',
-    type: 'activity',
-    max_score: 10,
-    date: '2026-11-01',
-    notes: 'نشاط استكشافي تفاعلي',
-    status: 'pending', // Pending Admin Approval!
-    created_at: '2026-11-02T09:00:00Z',
-  },
-];
+const defaultAssessments: Assessment[] = [];
 
-const defaultGradeRecords: GradeRecord[] = [
-  { id: 'gr-1', assessment_id: 'asm-1', student_id: 's-1', score: 19, max_score: 20, teacher_feedback: 'ممتاز جداً، فهم رائع لتوحيد المقامات', is_published: true },
-  { id: 'gr-2', assessment_id: 'asm-2', student_id: 's-1', score: 10, max_score: 10, teacher_feedback: 'خط جميل وتعبير متناسق', is_published: true },
-  { id: 'gr-3', assessment_id: 'asm-3', student_id: 's-1', score: 9.5, max_score: 10, teacher_feedback: 'مشاركة ممتازة في المختبر', is_published: false },
-];
+const defaultGradeRecords: GradeRecord[] = [];
 
-const defaultContent: EducationalContent[] = [
-  {
-    id: 'cnt-1',
-    title: 'ملخص شامل: جدول الضرب وطرق الحساب الذهني السريع',
-    description: 'دليل مبسط لطلاب الصف الرابع لحفظ جدول الضرب باستخدام الأنماط الحسابية الشيقة.',
-    subject_id: 'sub-math',
-    grade_id: 'grade-4',
-    teacher_id: 't-1',
-    content_type: 'pdf',
-    file_name: 'multiplication_mastery_g4.pdf',
-    unit_name: 'الوحدة الثانية: الضرب والقسمة',
-    lesson_title: 'الدرس الأول: خواص الضرب',
-    is_public: true,
-    status: 'approved',
-    created_at: '2026-10-10T10:00:00Z',
-  },
-  {
-    id: 'cnt-2',
-    title: 'فيديو شرح: حالات المادة وتحولاتها الفيزيائية',
-    description: 'تجربة افتراضية توضح حركة الجزيئات في الحالة الصلبة والسائلة والغازية.',
-    subject_id: 'sub-science',
-    grade_id: 'grade-4',
-    teacher_id: 't-3',
-    content_type: 'video',
-    external_url: 'https://youtube.com/watch?v=sample-science',
-    unit_name: 'الوحدة الأولى: المادة والطاقة',
-    lesson_title: 'الدرس الثالث: تحولات المادة',
-    is_public: true,
-    status: 'approved',
-    created_at: '2026-10-15T12:00:00Z',
-  },
-  {
-    id: 'cnt-3',
-    title: 'ورقة عمل تفاعلية: كان وأخواتها وإعراب المبتدأ والخبر',
-    description: 'تمارين مكثفة لتمييز الأفعال الناسخة وتأثيرها الإعرابي.',
-    subject_id: 'sub-arabic',
-    grade_id: 'grade-7',
-    teacher_id: 't-2',
-    content_type: 'worksheet',
-    file_name: 'kana_wa_akhawatoha.pdf',
-    unit_name: 'الوحدة الثالثة: قواعد اللغة',
-    lesson_title: 'الدرس الثاني: الأفعال الناسخة',
-    is_public: false,
-    status: 'pending', // Pending approval!
-    created_at: '2026-11-02T14:30:00Z',
-  },
-];
+const defaultContent: EducationalContent[] = [];
 
-const defaultApprovals: ApprovalRequest[] = [
-  {
-    id: 'app-1',
-    target_entity_type: 'content',
-    target_entity_id: 'cnt-3',
-    submitted_by_id: 'prof-t-arabic',
-    submitted_by_name: 'أ. مريم السالم',
-    title: 'ورقة عمل: كان وأخواتها وإعراب المبتدأ والخبر',
-    description: 'طلب نشر ورقة عمل تدريبية لطلاب الصف السابع الأساسي.',
-    grade_id: 'grade-7',
-    subject_id: 'sub-arabic',
-    status: 'pending',
-    created_at: '2026-11-02T14:30:00Z',
-  },
-  {
-    id: 'app-2',
-    target_entity_type: 'grade_book',
-    target_entity_id: 'asm-3',
-    submitted_by_id: 'prof-t-science',
-    submitted_by_name: 'أ. خالد النجار',
-    title: 'اعتماد درجات: النشاط الصفي في مادة العلوم',
-    description: 'تم رصد درجات نشاط المختبر لطلاب شعبة (أ) بنين - الصف الرابع.',
-    grade_id: 'grade-4',
-    section_id: 'sec-4a',
-    subject_id: 'sub-science',
-    status: 'pending',
-    created_at: '2026-11-02T09:00:00Z',
-  },
-];
+const defaultApprovals: ApprovalRequest[] = [];
 
-const defaultHomework: Assignment[] = [
-  {
-    id: 'hw-1',
-    title: 'واجب المسائل اللفظية في القسمة المطولة',
-    description: 'حل التدريبات من 1 إلى 5 في الصفحة 48 من الكتاب المدرسي وتدوين خطوات القسمة كاملة.',
-    subject_id: 'sub-math',
-    grade_id: 'grade-4',
-    section_id: 'sec-4a',
-    teacher_id: 't-1',
-    due_date: '2026-11-10T23:59:00Z',
-    max_score: 10,
-    status: 'approved',
-    created_at: '2026-11-02T08:00:00Z',
-  },
-  {
-    id: 'hw-2',
-    title: 'التعبير الكتابي: وصف يوم ماطر في حارتنا',
-    description: 'اكتب فقرة من 6 أسطر مستخدماً علامات الترقيم والتشبيهات الأدبية الجميلة.',
-    subject_id: 'sub-arabic',
-    grade_id: 'grade-4',
-    section_id: 'sec-4a',
-    teacher_id: 't-2',
-    due_date: '2026-11-08T23:59:00Z',
-    max_score: 10,
-    status: 'approved',
-    created_at: '2026-11-01T08:00:00Z',
-  },
-];
+const defaultHomework: Assignment[] = [];
 
-const defaultSubmissions: Submission[] = [
-  {
-    id: 'subm-1',
-    assignment_id: 'hw-2',
-    student_id: 's-1',
-    submitted_at: '2026-11-02T16:00:00Z',
-    text_answer: 'في صباح يوم ماطر، استيقظت على صوت قطرات الندى تداعب زجاج نافذتي...',
-    status: 'graded',
-    score: 10,
-    teacher_feedback: 'تعبير أدبي رائع ومفردات فصيحة، بارك الله فيك يا عمر!',
-    graded_at: '2026-11-03T09:00:00Z',
-  },
-];
+const defaultSubmissions: Submission[] = [];
 
-const defaultExams: Exam[] = [
-  {
-    id: 'ex-1',
-    title: 'الاختبار الإلكتروني القصير: العمليات الرياضية والهندسة',
-    description: 'اختبار ذاتي يحتوي على أسئلة موضوعية وتصحيح فوري.',
-    subject_id: 'sub-math',
-    grade_id: 'grade-4',
-    section_id: 'sec-4a',
-    teacher_id: 't-1',
-    duration_minutes: 25,
-    total_score: 10,
-    start_window: '2026-11-01T08:00:00Z',
-    end_window: '2026-11-15T23:59:00Z',
-    status: 'approved',
-    created_at: '2026-10-30T10:00:00Z',
-  },
-];
+const defaultExams: Exam[] = [];
 
-const defaultQuestions: Question[] = [
-  {
-    id: 'q-1',
-    exam_id: 'ex-1',
-    question_type: 'mcq',
-    question_text: 'ما هو ناتج ضرب 8 × 7؟',
-    options: ['48', '54', '56', '64'],
-    correct_answer: '56',
-    points: 3,
-    explanation: '8 مضروبة في 7 تساوي 56.',
-  },
-  {
-    id: 'q-2',
-    exam_id: 'ex-1',
-    question_type: 'true_false',
-    question_text: 'المربع هو مستطيل تساوت جميع أضلاعه في الطول.',
-    options: ['صح', 'خطأ'],
-    correct_answer: 'صح',
-    points: 3,
-    explanation: 'نعم، المربع هو حالة خاصة من المستطيل تكون فيها الأضلاع متساوية.',
-  },
-  {
-    id: 'q-3',
-    exam_id: 'ex-1',
-    question_type: 'fill_blank',
-    question_text: 'الكسر الذي يمثل نصف الشيء يكتب على شكل 1 على...',
-    correct_answer: '2',
-    points: 4,
-    explanation: 'النصف هو 1/2.',
-  },
-];
+const defaultQuestions: Question[] = [];
 
-const defaultExamAnswers: ExamAnswer[] = [
-  {
-    id: 'ea-1',
-    exam_id: 'ex-1',
-    student_id: 's-1',
-    answers: { 'q-1': '56', 'q-2': 'صح', 'q-3': '2' },
-    score: 10,
-    is_submitted: true,
-    submitted_at: '2026-11-02T11:00:00Z',
-    teacher_feedback: 'علامة كاملة 10/10! إجابات دقيقة ومتقنة.',
-  },
-];
+const defaultExamAnswers: ExamAnswer[] = [];
 
-const defaultAttendance: Attendance[] = [
-  { id: 'att-1', date: '2026-11-01', student_id: 's-1', grade_id: 'grade-4', section_id: 'sec-4a', status: 'present', recorded_by_id: 'prof-t-math' },
-  { id: 'att-2', date: '2026-10-29', student_id: 's-1', grade_id: 'grade-4', section_id: 'sec-4a', status: 'present', recorded_by_id: 'prof-t-math' },
-  { id: 'att-3', date: '2026-10-27', student_id: 's-1', grade_id: 'grade-4', section_id: 'sec-4a', status: 'late', reason: 'ازدحام مروري', recorded_by_id: 'prof-t-arabic' },
-  { id: 'att-4', date: '2026-10-25', student_id: 's-1', grade_id: 'grade-4', section_id: 'sec-4a', status: 'present', recorded_by_id: 'prof-t-math' },
-];
+const defaultAttendance: Attendance[] = [];
 
-const defaultNewspapers: NewspaperIssue[] = [
-  {
-    id: 'news-iss-1',
-    issue_number: 14,
-    title: 'العدد الرابع عشر - أسبوع الابتكار والإبداع الصغير',
-    publication_date: '2026-11-01',
-    cover_image: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=80',
-    is_published: true,
-    is_archived: false,
-    summary: 'عدد حافل بالإنجازات المدرسية، ركن العلوم المدهشة، شخصية الأسبوع، وتحدي الرياضيات التفاعلي.',
-  },
-  {
-    id: 'news-iss-0',
-    issue_number: 13,
-    title: 'العدد الثالث عشر - أسبوع الشجرة والمحافظة على البيئة',
-    publication_date: '2026-10-24',
-    cover_image: 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1200&q=80',
-    is_published: true,
-    is_archived: true,
-    summary: 'احتفال المدرسة بيوم البيئة وغرس شتلات الزيتون في حديقة المدرسة.',
-  },
-];
+const defaultNewspapers: NewspaperIssue[] = [];
 
-const defaultNewspaperArticles: NewspaperArticle[] = [
-  {
-    id: 'art-1',
-    issue_id: 'news-iss-1',
-    category: 'school_news',
-    title: 'مدرسة الطاهر تفتتح المعرض العلمي السنوي للمخترعين الصغار',
-    content: 'افتتح الأستاذ طاهر العفيفي مدير المدرسة فعاليات المعرض العلمي بحضور الهيئة التدريسية والطلاب، حيث قدم طلاب الصفين الرابع والسابع نماذج هندسية ومشاريع متطورة في الطاقة المتجددة.',
-    author_name: 'اللجنة الإعلامية المدرسية',
-    author_role: 'admin',
-    image_url: 'https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=800&q=80',
-    order_index: 1,
-  },
-  {
-    id: 'art-2',
-    issue_id: 'news-iss-1',
-    category: 'personality',
-    title: 'شخصية الأسبوع: العالم الصغير إبراهيم الفارابي',
-    content: 'نتعرف في هذا العدد على سيرة أحد أعظم علماء الحضارة الإسلامية الذي برع في الفلسفة والرياضيات والموسيقى والفيزياء، وكيف أثّر في النهضة العلمية العالمية.',
-    author_name: 'أ. مريم السالم',
-    author_role: 'teacher',
-    image_url: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=800&q=80',
-    order_index: 2,
-  },
-  {
-    id: 'art-3',
-    issue_id: 'news-iss-1',
-    category: 'did_you_know',
-    title: 'هل تعلم؟ أسرار كوكب الأرض والغلاف الجوي',
-    content: 'هل تعلم أن الغلاف الجوي يحمي كوكب الأرض من ملايين النيازك يومياً؟ وهل تعلم أن سرعة الضوء تبلغ حوالي 300,000 كم في الثانية الواحدة؟ سبحان الخالق العظيم!',
-    author_name: 'أ. خالد النجار',
-    author_role: 'teacher',
-    order_index: 3,
-  },
-  {
-    id: 'art-4',
-    issue_id: 'news-iss-1',
-    category: 'weekly_challenge',
-    title: 'تحدي الأسبوع التفاعلي: لغز الرقم المفقود',
-    content: 'إذا كان حاصل ضرب رقمين هو 72، ومجموعهما هو 17، فما هو الرقم الأكبر بينهما؟ شارك بصوتك الآن في التحدي!',
-    author_name: 'أ. أحمد الحسين',
-    author_role: 'teacher',
-    order_index: 4,
-    poll_data: {
-      question: 'ما هو الرقم الأكبر في التحدي؟',
-      options: [
-        { text: 'الرقم 9', votes: 42 },
-        { text: 'الرقم 8', votes: 15 },
-        { text: 'الرقم 12', votes: 6 },
-      ],
-    },
-  },
-  {
-    id: 'art-5',
-    issue_id: 'news-iss-1',
-    category: 'puzzles',
-    title: 'لغز الأسبوع الذهبي',
-    content: 'أمشي بلا أقدام، وأطير بلا أجنحة، وأبكي بلا عيون.. فما أنا؟',
-    author_name: 'أسرة التحرير',
-    author_role: 'admin',
-    puzzle_answer: 'السحابة (الغيوم)',
-    order_index: 5,
-  },
-];
+const defaultNewspaperArticles: NewspaperArticle[] = [];
 
 const defaultAwards: AwardBadge[] = [
   { id: 'aw-star', name_ar: 'نجم الأسبوع الماسي', category: 'star_of_week', icon: 'Star', color: '#eab308', description: 'يُمنح للطالب الأكثر تميزاً في السلوك والتحصيل والمبادرة' },
@@ -691,189 +187,19 @@ const defaultAwards: AwardBadge[] = [
   { id: 'aw-behavior', name_ar: 'وسام الأخلاق الرفيعة', category: 'behavior', icon: 'Heart', color: '#ec4899', description: 'للتعاون والاحترام ومساعدة الزملاء' },
 ];
 
-const defaultStudentAwards: StudentAward[] = [
-  {
-    id: 'saw-1',
-    student_id: 's-1',
-    student_name: 'عمر طاهر العفيفي',
-    grade_id: 'grade-4',
-    award_id: 'aw-star',
-    award_name: 'نجم الأسبوع الماسي',
-    reason: 'التفوق في الرياضيات والمساعدة الدائمة لزملائه في الفصل',
-    date_awarded: '2026-11-01',
-    status: 'approved',
-    nominated_by_id: 'prof-t-math',
-    nominated_by_name: 'أ. أحمد الحسين',
-  },
-  {
-    id: 'saw-2',
-    student_id: 's-2',
-    student_name: 'سارة أحمد الحسين',
-    grade_id: 'grade-7',
-    award_id: 'aw-reading',
-    award_name: 'فارس القراءة والمطالعة',
-    reason: 'تلخيص 5 كتب أدبية وعلمية خلال شهر أكتوبر',
-    date_awarded: '2026-10-25',
-    status: 'approved',
-    nominated_by_id: 'prof-t-arabic',
-    nominated_by_name: 'أ. مريم السالم',
-  },
-];
+const defaultStudentAwards: StudentAward[] = [];
 
-const defaultLibrary: LibraryResource[] = [
-  {
-    id: 'lib-1',
-    title: 'قصص الحكمة والأخلاق للصغار',
-    description: 'مجموعة شيقة من القصص المصورة التي تعزز قيم الصدق والأمانة والإحسان.',
-    subject_id: 'sub-arabic',
-    grade_id: 'grade-1',
-    unit: 'القيم والآداب',
-    lesson: 'قصص الأطفال',
-    resource_type: 'pdf',
-    file_url: 'sample-book.pdf',
-    file_size: '3.4 MB',
-    is_public: true,
-    download_count: 142,
-    created_at: '2026-09-10T10:00:00Z',
-  },
-  {
-    id: 'lib-2',
-    title: 'دليل التجارب العلمية المنزلية الآمنة',
-    description: 'كتيب استكشافي يحتوي على 20 تجربة علمية يمكن تنفيذها بأدوات بسيطة.',
-    subject_id: 'sub-science',
-    grade_id: 'grade-4',
-    unit: 'الاستكشاف والبيئة',
-    lesson: 'التجارب المخبرية',
-    resource_type: 'pdf',
-    file_url: 'safe-science-experiments.pdf',
-    file_size: '5.1 MB',
-    is_public: true,
-    download_count: 289,
-    created_at: '2026-09-15T12:00:00Z',
-  },
-  {
-    id: 'lib-3',
-    title: 'أوراق مراجعة شاملة لاختبار نصف الفصل',
-    description: 'نماذج تدريبية واختبارات تجريبية مجابة لمساق الرياضيات للصف السابع.',
-    subject_id: 'sub-math',
-    grade_id: 'grade-7',
-    unit: 'الجبر والأعداد الصحيحة',
-    lesson: 'مراجعات عامة',
-    resource_type: 'worksheet',
-    file_size: '2.2 MB',
-    is_public: false, // For students only
-    download_count: 87,
-    created_at: '2026-10-20T14:00:00Z',
-  },
-];
+const defaultLibrary: LibraryResource[] = [];
 
-const defaultEvents: SchoolEvent[] = [
-  {
-    id: 'ev-1',
-    title: 'صدور العدد 15 من الجريدة المدرسية الأسبوعية',
-    description: 'سيتم نشر العدد الجديد يوم الأحد متضمناً فعاليات يوم المعلم وتكريم المتفوقين.',
-    event_type: 'newspaper_release',
-    start_date: '2026-11-08T08:00:00Z',
-    target_audience: 'all',
-    is_public: true,
-  },
-  {
-    id: 'ev-2',
-    title: 'امتحانات منتصف الفصل الدراسي الأول',
-    description: 'تبدأ الامتحانات الموحدة لجميع الصفوف من الأول حتى التاسع وفق الجدول المعتمد.',
-    event_type: 'exam',
-    start_date: '2026-11-15T08:00:00Z',
-    end_date: '2026-11-25T13:00:00Z',
-    target_audience: 'all',
-    is_public: true,
-  },
-  {
-    id: 'ev-3',
-    title: 'عطلة رسمية بمناسبة المولد النبوي الشريف',
-    description: 'عطلة رسمية لجميع الطلاب والهيئة التدريسية والإدارية.',
-    event_type: 'holiday',
-    start_date: '2026-11-12T00:00:00Z',
-    end_date: '2026-11-12T23:59:00Z',
-    target_audience: 'all',
-    is_public: true,
-  },
-];
+const defaultEvents: SchoolEvent[] = [];
 
-const defaultNotifications: Notification[] = [
-  {
-    id: 'notif-1',
-    title: 'مرحباً بكم في منصة مدرسة الطاهر التعليمية',
-    message: 'يسر إدارة المدرسة إطلاق المنصة الإلكترونية الشاملة لخدمة طلابنا وأولياء أمورهم ومعلمينا الأفاضل.',
-    target_type: 'all',
-    created_by_id: 'prof-admin',
-    created_at: '2026-11-01T08:00:00Z',
-    is_read: false,
-  },
-  {
-    id: 'notif-2',
-    title: 'تنبيه: تسليم واجب الرياضيات لطلاب الصف الرابع',
-    message: 'يرجى مراجعة صفحة الواجبات وتسليم الحل قبل نهاية الموعد المحدد.',
-    target_type: 'grade',
-    target_id: 'grade-4',
-    created_by_id: 'prof-t-math',
-    created_at: '2026-11-02T10:00:00Z',
-    is_read: false,
-  },
-];
+const defaultNotifications: Notification[] = [];
 
-const defaultAuditLogs: AuditLog[] = [
-  {
-    id: 'aud-1',
-    user_id: 'prof-admin',
-    user_name: 'أ. طاهر العفيفي',
-    user_role: 'admin',
-    action: 'تهيئة النظام وقواعد البيانات',
-    entity_type: 'system',
-    details: 'تم إنشاء الهيكل التعليمي للصفوف من الأول حتى التاسع بنجاح.',
-    timestamp: '2026-09-01T08:00:00Z',
-  },
-  {
-    id: 'aud-2',
-    user_id: 'prof-t-math',
-    user_name: 'أ. أحمد الحسين',
-    user_role: 'teacher',
-    action: 'اعتماد درجات اختبار الشهر الأول',
-    entity_type: 'assessment',
-    entity_id: 'asm-1',
-    details: 'تم رصد واعتماد درجات اختبار الكسور لشعبة 4أ.',
-    timestamp: '2026-10-16T10:05:00Z',
-  },
-];
+const defaultAuditLogs: AuditLog[] = [];
 
-const defaultComplaints: Complaint[] = [
-  {
-    id: 'cmp-1',
-    submitter_name: 'ولي أمر الطالب عمر',
-    submitter_phone: '0599222001',
-    submitter_role: 'student',
-    subject: 'اقتراح تفعيل نادي الروبوت والذكاء الاصطناعي',
-    details: 'نقترح تخصيص حصة أسبوعية للأنشطة التكنولوجية لطلاب المرحلة الابتدائية العليا.',
-    status: 'under_review',
-    admin_reply: 'فكرة ممتازة ونعمل حالياً على تجهيز معمل التكنولوجيا بإشراف أستاذ العلوم.',
-    created_at: '2026-11-02T11:00:00Z',
-    updated_at: '2026-11-03T08:30:00Z',
-  },
-];
+const defaultComplaints: Complaint[] = [];
 
-const defaultMessages: Message[] = [
-  {
-    id: 'msg-1',
-    sender_id: 'prof-t-math',
-    sender_name: 'أ. أحمد الحسين',
-    sender_role: 'teacher',
-    receiver_id: 'prof-s-omar',
-    receiver_name: 'عمر طاهر العفيفي',
-    subject: 'ملاحظة حول تدريب القسمة',
-    content: 'أحسنت يا عمر في حل الواجب الأخير، استمر على هذا التألق!',
-    is_read: false,
-    created_at: '2026-11-02T17:00:00Z',
-  },
-];
+const defaultMessages: Message[] = [];
 
 // Helper to read / write local storage with type safety
 function getLocalItem<T>(key: string, defaultValue: T): T {
@@ -914,6 +240,20 @@ class StorageManager {
   }
 
   private ensureInitialized() {
+    const cleanupKey = 'altaher_demo_cleanup_v1';
+    if (!localStorage.getItem(cleanupKey)) {
+      const existing = getLocalItem<Profile[]>(STORAGE_KEYS.PROFILES, []);
+      const admin = existing.find(p => p.id === 'prof-admin' && p.role === 'admin') || defaultProfiles[0];
+      const passwords = getLocalItem<Record<string, string>>(STORAGE_KEYS.PASSWORDS, defaultPasswords);
+      const adminPassword = passwords[admin.national_id] ?? defaultPasswords[defaultProfiles[0].national_id];
+      for (const [name, key] of Object.entries(STORAGE_KEYS)) {
+        if (['SETTINGS', 'GRADES', 'SUBJECTS', 'AWARDS', 'PROFILES', 'PASSWORDS'].includes(name)) continue;
+        localStorage.removeItem(key);
+      }
+      setLocalItem(STORAGE_KEYS.PROFILES, [admin]);
+      setLocalItem(STORAGE_KEYS.PASSWORDS, { [admin.national_id]: adminPassword });
+      localStorage.setItem(cleanupKey, '1');
+    }
     if (!localStorage.getItem(STORAGE_KEYS.PROFILES)) {
       setLocalItem(STORAGE_KEYS.SETTINGS, defaultSettings);
       setLocalItem(STORAGE_KEYS.GRADES, defaultGrades);

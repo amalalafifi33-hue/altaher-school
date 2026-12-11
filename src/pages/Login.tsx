@@ -142,51 +142,6 @@ export const Login: React.FC<LoginProps> = ({ setCurrentTab, onOpenChangePasswor
             </button>
           </form>
 
-          {/* Quick autofill helper for easy evaluation */}
-          <div className="mt-6 pt-5 border-t border-slate-100 space-y-2.5">
-            <div className="text-[11px] font-bold text-slate-500 flex items-center justify-between">
-              <span>حسابات تجريبية جاهزة للاختبار السريع:</span>
-              <span className="text-[10px] text-emerald-600 font-semibold">اضغط للتعبئة</span>
-            </div>
-
-            <div className="grid grid-cols-2 gap-2 text-[11px]">
-              <button
-                type="button"
-                onClick={() => handleQuickFill('100000001', 'admin123')}
-                className="text-right p-2 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 transition-colors"
-              >
-                <div className="font-bold text-slate-800">أ. طاهر (المدير)</div>
-                <div className="text-[10px] text-slate-400 font-mono">100000001 / admin123</div>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleQuickFill('200000001', 'teacher123')}
-                className="text-right p-2 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 transition-colors"
-              >
-                <div className="font-bold text-slate-800">أ. أحمد (معلم رياضيات)</div>
-                <div className="text-[10px] text-slate-400 font-mono">200000001 / teacher123</div>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleQuickFill('300000001', 'student123')}
-                className="text-right p-2 rounded-xl bg-slate-50 hover:bg-purple-50 border border-slate-200 hover:border-purple-300 transition-colors"
-              >
-                <div className="font-bold text-slate-800">عمر (طالب صف 4)</div>
-                <div className="text-[10px] text-slate-400 font-mono">300000001 / student123</div>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleQuickFill('300000003', '123456')}
-                className="text-right p-2 rounded-xl bg-amber-50 hover:bg-amber-100/70 border border-amber-200 transition-colors"
-              >
-                <div className="font-bold text-amber-900">طالب جديد (يوسف)</div>
-                <div className="text-[10px] text-amber-700 font-mono">300000003 / 123456 (يلزم تغييرها)</div>
-              </button>
-            </div>
-          </div>
         </div>
 
         {/* Security & Parent Notice Card */}
@@ -197,7 +152,7 @@ export const Login: React.FC<LoginProps> = ({ setCurrentTab, onOpenChangePasswor
           </div>
           <ul className="list-disc list-inside space-y-1 text-[11px] text-slate-500 leading-relaxed">
             <li>اسم المستخدم هو رقم الهوية الوطنية دائماً (مع الحفاظ على الأصفار الأولى).</li>
-            <li>كلمة المرور الافتراضية للطلاب الجدد هي <b>123456</b> ويتم إجبار الطالب على تغييرها عند أول دخول.</li>
+            <li>يتم تفعيل حسابات الطلاب والمعلمين من خلال الإدارة وتغيير كلمة المرور الأولية عند أول دخول.</li>
             <li>لا يوجد حساب منفصل لولي الأمر؛ يدخل ولي الأمر عبر حساب ابنه لمتابعة العلامات والحضور والواجبات.</li>
           </ul>
         </div>
